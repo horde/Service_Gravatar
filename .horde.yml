@@ -6,20 +6,18 @@ description: A library for accessing the Avatar services at gravatar.com.
 list: dev
 type: library
 authors:
-  -
-    name: Michael Slusarz
+  - name: Michael Slusarz
     user: slusarz
     email: slusarz@horde.org
     active: false
     role: lead
-  -
-    name: Gunnar Wrobel
+  - name: Gunnar Wrobel
     user: wrobel
     email: p@rdus.de
     active: false
     role: lead
 version:
-  release: 2.0.0-alpha5
+  release: 2.1.0-alpha
   api: 2.0.0alpha1
 state:
   release: alpha
