@@ -38,3 +38,4 @@ quality:
   phpstan:
     level: 3
 vendor: horde
+keywords: []
