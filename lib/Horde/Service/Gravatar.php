@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -58,7 +58,7 @@ class Horde_Service_Gravatar
      */
     public function __construct(
         $base = self::STANDARD,
-        Horde_Http_Client $client = null
+        ?Horde_Http_Client $client = null
     ) {
         $this->_base   = $base;
         if ($client === null) {
@@ -101,14 +101,14 @@ class Horde_Service_Gravatar
      *
      * @return Horde_Url  The image URL.
      */
-    public function getAvatarUrl($mail, $opts = array())
+    public function getAvatarUrl($mail, $opts = [])
     {
-        if (is_integer($opts)) {
-            $opts = array('size' => $opts);
+        if (is_int($opts)) {
+            $opts = ['size' => $opts];
         }
 
-        if (!empty($opts['size']) &&
-            (($opts['size'] < 1) || ($opts['size'] > 512))) {
+        if (!empty($opts['size'])
+            && (($opts['size'] < 1) || ($opts['size'] > 512))) {
             throw InvalidArgumentException('The size parameter is out of bounds');
         }
 
@@ -172,7 +172,7 @@ class Horde_Service_Gravatar
      * @return resource  The image as stream resource, or null if the server
      *                   returned an error.
      */
-    public function fetchAvatar($mail, $opts = array())
+    public function fetchAvatar($mail, $opts = [])
     {
         $get = $this->_client->get($this->getAvatarUrl($mail, $opts));
         return ($get->code == 404)

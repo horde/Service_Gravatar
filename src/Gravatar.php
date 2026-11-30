@@ -15,6 +15,7 @@ use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\StreamInterface;
+use ValueError;
 
 /**
  * Gravatar service implementation.
@@ -36,8 +37,7 @@ class Gravatar implements GravatarInterface
         private readonly ClientInterface $httpClient,
         private readonly RequestFactoryInterface $requestFactory,
         private readonly GravatarConfig $config = new GravatarConfig()
-    ) {
-    }
+    ) {}
 
     // ========================================================================
     // Facade API - Simple string/array interface
@@ -220,7 +220,7 @@ class Gravatar implements GravatarInterface
         }
 
         if (isset($options['rating'])) {
-            $rating = \Horde\Service\Gravatar\ValueObject\Rating::from($options['rating']);
+            $rating = ValueObject\Rating::from($options['rating']);
             $avatarOptions = $avatarOptions->withRating($rating);
         }
 
@@ -228,8 +228,8 @@ class Gravatar implements GravatarInterface
             $default = $options['default'];
             // Try to parse as enum, otherwise use as custom URL
             try {
-                $default = \Horde\Service\Gravatar\ValueObject\DefaultImage::from($default);
-            } catch (\ValueError) {
+                $default = ValueObject\DefaultImage::from($default);
+            } catch (ValueError) {
                 // Not an enum value, use as-is (custom URL)
             }
             $avatarOptions = $avatarOptions->withDefault($default);

@@ -17,6 +17,4 @@ use Horde\Service\Gravatar\GravatarException;
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  * @package  Service_Gravatar
  */
-class InvalidOptionsException extends GravatarException
-{
-}
+class InvalidOptionsException extends GravatarException {}

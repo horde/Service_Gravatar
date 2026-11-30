@@ -9,12 +9,14 @@ use Horde\Service\Gravatar\ValueObject\AvatarResult;
 use Horde\Service\Gravatar\ValueObject\DefaultImage;
 use Horde\Service\Gravatar\ValueObject\Email;
 use PHPUnit\Framework\TestCase;
+use Error;
 
 /**
  * Tests for AvatarResult value object.
  *
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  * @package  Service_Gravatar
+ * @coversNothing
  */
 class AvatarResultTest extends TestCase
 {
@@ -86,7 +88,7 @@ class AvatarResultTest extends TestCase
         $options = AvatarOptions::default();
         $result = new AvatarResult('http://example.com', $email, $options);
 
-        $this->expectException(\Error::class);
+        $this->expectException(Error::class);
 
         // @phpstan-ignore-next-line - Testing readonly enforcement
         $result->url = 'https://evil.com';

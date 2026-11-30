@@ -6,12 +6,14 @@ namespace Horde\Service\Gravatar\Test\Unit\ValueObject;
 
 use Horde\Service\Gravatar\ValueObject\GravatarConfig;
 use PHPUnit\Framework\TestCase;
+use Error;
 
 /**
  * Tests for GravatarConfig value object.
  *
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  * @package  Service_Gravatar
+ * @coversNothing
  */
 class GravatarConfigTest extends TestCase
 {
@@ -92,7 +94,7 @@ class GravatarConfigTest extends TestCase
     {
         $config = GravatarConfig::standard();
 
-        $this->expectException(\Error::class);
+        $this->expectException(Error::class);
 
         // @phpstan-ignore-next-line - Testing readonly enforcement
         $config->baseUrl = 'https://evil.com';

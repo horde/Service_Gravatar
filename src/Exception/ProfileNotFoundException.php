@@ -17,6 +17,4 @@ use Horde\Service\Gravatar\GravatarException;
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  * @package  Service_Gravatar
  */
-class ProfileNotFoundException extends GravatarException
-{
-}
+class ProfileNotFoundException extends GravatarException {}

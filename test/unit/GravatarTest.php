@@ -25,6 +25,7 @@ use Psr\Http\Message\StreamInterface;
  *
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  * @package  Service_Gravatar
+ * @coversNothing
  */
 class GravatarTest extends TestCase
 {

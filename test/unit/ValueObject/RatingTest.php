@@ -6,12 +6,14 @@ namespace Horde\Service\Gravatar\Test\Unit\ValueObject;
 
 use Horde\Service\Gravatar\ValueObject\Rating;
 use PHPUnit\Framework\TestCase;
+use ValueError;
 
 /**
  * Tests for Rating enum.
  *
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  * @package  Service_Gravatar
+ * @coversNothing
  */
 class RatingTest extends TestCase
 {
@@ -52,7 +54,7 @@ class RatingTest extends TestCase
 
     public function testFromInvalidValue(): void
     {
-        $this->expectException(\ValueError::class);
+        $this->expectException(ValueError::class);
 
         Rating::from('invalid');
     }

@@ -6,12 +6,15 @@ namespace Horde\Service\Gravatar\Test\Unit;
 
 use Horde\Service\Gravatar\GravatarException;
 use PHPUnit\Framework\TestCase;
+use Exception;
+use RuntimeException;
 
 /**
  * Tests for GravatarException.
  *
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  * @package  Service_Gravatar
+ * @coversNothing
  */
 class GravatarExceptionTest extends TestCase
 {
@@ -33,7 +36,7 @@ class GravatarExceptionTest extends TestCase
 
     public function testExceptionWithPrevious(): void
     {
-        $previous = new \RuntimeException('Previous exception');
+        $previous = new RuntimeException('Previous exception');
         $exception = new GravatarException('Wrapped exception', 0, $previous);
 
         $this->assertEquals('Wrapped exception', $exception->getMessage());
@@ -44,8 +47,8 @@ class GravatarExceptionTest extends TestCase
     {
         $exception = new GravatarException('Test');
 
-        $this->assertInstanceOf(\RuntimeException::class, $exception);
-        $this->assertInstanceOf(\Exception::class, $exception);
+        $this->assertInstanceOf(RuntimeException::class, $exception);
+        $this->assertInstanceOf(Exception::class, $exception);
     }
 
     public function testExceptionIsThrowable(): void

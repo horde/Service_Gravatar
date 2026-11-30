@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -27,6 +27,7 @@ use Horde_Http_Client;
  * @copyright 2011-2017 Horde LLC
  * @license   http://www.horde.org/licenses/lgpl21 LGPL 2.1
  * @package   Service_Gravatar
+ * @coversNothing
  */
 class GravatarTest extends TestCase
 {
@@ -56,11 +57,11 @@ class GravatarTest extends TestCase
 
     public function provideAddresses()
     {
-        return array(
-            array('test@example.org', '0c17bf66e649070167701d2d3cd71711'),
-            array('x@example.org', 'ae46d8cbbb834a85db7287f8342d0c42'),
-            array('test@example.com', '55502f40dc8b7c769880b10874abc9d0'),
-        );
+        return [
+            ['test@example.org', '0c17bf66e649070167701d2d3cd71711'],
+            ['x@example.org', 'ae46d8cbbb834a85db7287f8342d0c42'],
+            ['test@example.com', '55502f40dc8b7c769880b10874abc9d0'],
+        ];
     }
 
     public function testIgnoreCase()
@@ -140,19 +141,19 @@ class GravatarTest extends TestCase
     {
         $g = $this->_getMockedGravatar('{"test":"example"}');
         $this->assertEquals(
-            array('test' => 'example'),
+            ['test' => 'example'],
             $g->getProfile('test@example.org')
         );
     }
 
     private function _getMockedGravatar($response_string)
     {
-        $response = $this->getMockBuilder('Horde_Http_Response')->setMethods(array('getBody'))->getMock();
+        $response = $this->getMockBuilder('Horde_Http_Response')->setMethods(['getBody'])->getMock();
         $response->expects($this->once())
             ->method('getBody')
             ->will($this->returnValue($response_string));
 
-        $mock = $this->getMockBuilder('Horde_Http_Client')->setMethods(array('get'))->getMock();
+        $mock = $this->getMockBuilder('Horde_Http_Client')->setMethods(['get'])->getMock();
         $mock->expects($this->once())
             ->method('get')
             ->will($this->returnValue($response));
@@ -180,7 +181,7 @@ class GravatarTest extends TestCase
         $request->setResponse($response);
         return new Horde_Service_Gravatar(
             Horde_Service_Gravatar::STANDARD,
-            new Horde_Http_Client(array('request' => $request))
+            new Horde_Http_Client(['request' => $request])
         );
     }
 }

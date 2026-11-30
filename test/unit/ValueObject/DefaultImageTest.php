@@ -6,12 +6,14 @@ namespace Horde\Service\Gravatar\Test\Unit\ValueObject;
 
 use Horde\Service\Gravatar\ValueObject\DefaultImage;
 use PHPUnit\Framework\TestCase;
+use ValueError;
 
 /**
  * Tests for DefaultImage enum.
  *
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  * @package  Service_Gravatar
+ * @coversNothing
  */
 class DefaultImageTest extends TestCase
 {
@@ -73,7 +75,7 @@ class DefaultImageTest extends TestCase
 
     public function testFromInvalidValue(): void
     {
-        $this->expectException(\ValueError::class);
+        $this->expectException(ValueError::class);
 
         DefaultImage::from('invalid');
     }

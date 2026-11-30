@@ -12,6 +12,7 @@ use PHPUnit\Framework\TestCase;
  *
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  * @package  Service_Gravatar
+ * @coversNothing
  */
 class GravatarProfileTest extends TestCase
 {

@@ -10,12 +10,15 @@ use Horde\Service\Gravatar\Exception\NetworkException;
 use Horde\Service\Gravatar\Exception\ProfileNotFoundException;
 use Horde\Service\Gravatar\GravatarException;
 use PHPUnit\Framework\TestCase;
+use Exception;
+use RuntimeException;
 
 /**
  * Tests for specific exceptions.
  *
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  * @package  Service_Gravatar
+ * @coversNothing
  */
 class SpecificExceptionsTest extends TestCase
 {
@@ -62,14 +65,14 @@ class SpecificExceptionsTest extends TestCase
 
         foreach ($exceptions as $exception) {
             $this->assertInstanceOf(GravatarException::class, $exception);
-            $this->assertInstanceOf(\RuntimeException::class, $exception);
-            $this->assertInstanceOf(\Exception::class, $exception);
+            $this->assertInstanceOf(RuntimeException::class, $exception);
+            $this->assertInstanceOf(Exception::class, $exception);
         }
     }
 
     public function testExceptionsWithPrevious(): void
     {
-        $previous = new \RuntimeException('Original error');
+        $previous = new RuntimeException('Original error');
 
         $email = new InvalidEmailException('Email error', 0, $previous);
         $options = new InvalidOptionsException('Options error', 0, $previous);
